@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenis Permainan & Pengisian Bettingan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    :root {
+      --bg-url: url("https://pin.it/4IERIz8HK");
+      --video-url: "https://v1.pinimg.com/videos/iht/720p/63/e3/6d/63e36da1aaf9dcef750cf5c1a066590e.mp4";
+      --sky-dark: #0077c8;
+      --sky-main: #12b7ff;
+      --sky-soft: #78ddff;
+      --sky-light: #dff7ff;
+      --deep-blue: #06496f;
+      --white-shadow: 0 2px 3px rgba(0, 80, 130, 0.55),
+                      0 0 8px rgba(120, 221, 255, 0.95);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 15px;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(205, 245, 255, 0.82), rgba(180, 235, 250, 0.9)),
+        var(--bg-url);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .wrapper {
+      max-width: 1080px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .menu-box {
+      position: sticky;
+      top: 15px;
+      max-height: calc(100vh - 30px);
+      overflow-y: auto;
+      background: rgba(235, 251, 255, 0.88);
+      padding: 12px;
+      border: 1px solid rgba(0, 170, 255, 0.65);
+      border-radius: 12px;
+      box-shadow: 0 5px 18px rgba(0, 145, 210, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .menu-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .menu-box::-webkit-scrollbar-thumb {
+      background: var(--sky-main);
+      border-radius: 10px;
+    }
+
+    .menu-title {
+      font-size: 13px;
+      color: #006cae;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+      text-shadow: 0 0 7px rgba(85, 205, 255, 0.75);
+    }
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid var(--sky-dark);
+      display: inline-block;
+      filter: drop-shadow(0 0 4px #45ccff);
+    }
+
+    .game-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .game-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #48cfff 0%, #009be8 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+      text-shadow: var(--white-shadow);
+      box-shadow:
+        inset 0 -3px 0 rgba(0, 82, 145, 0.25),
+        0 3px 8px rgba(0, 145, 210, 0.25);
+    }
+
+    .game-btn:hover,
+    .game-btn.active {
+      background: linear-gradient(180deg, #88e6ff 0%, #00a2f0 100%);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 -3px 0 rgba(0, 82, 145, 0.25),
+        0 0 12px rgba(0, 191, 255, 0.7);
+    }
+
+    .content-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(0, 120, 200, 0.28);
+      padding: 16px;
+      border: 1px solid rgba(0, 170, 255, 0.7);
+      border-radius: 12px;
+      min-height: calc(100vh - 30px);
+      box-shadow: 0 5px 18px rgba(0, 145, 210, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .right-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .content-box::after {
+      content: none;
+      display: none;
+    }
+
+    .content-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .content-inner:empty {
+      display: none;
+    }
+
+    .empty-info {
+      background: rgba(255,255,255,0.92);
+      border-left: 5px solid var(--sky-main);
+      padding: 15px;
+      font-size: 13px;
+      color: var(--deep-blue);
+      border-radius: 8px;
+      line-height: 1.6;
+      box-shadow: 0 3px 10px rgba(0, 145, 210, 0.18);
+    }
+
+    .intro-fill {
+      margin-top: 16px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .intro-hero {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(190, 242, 255, 0.65);
+      border-radius: 16px;
+      padding: 22px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(0, 191, 255, 0.35), inset 0 0 18px rgba(255,255,255,0.10);
+      backdrop-filter: blur(3px);
+    }
+
+    .intro-hero h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 8px rgba(0, 70, 120, 0.8), 0 0 14px rgba(120, 221, 255, 0.95);
+    }
+
+    .intro-hero p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e9fbff;
+      text-shadow: var(--white-shadow);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .intro-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-left: 5px solid var(--sky-main);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 112px;
+      color: var(--deep-blue);
+      box-shadow: 0 5px 16px rgba(0, 145, 210, 0.22);
+    }
+
+    .intro-card b {
+      display: block;
+      margin-bottom: 6px;
+      color: #0077c8;
+      font-size: 13px;
+      text-transform: uppercase;
+      text-shadow: 0 0 7px rgba(85, 205, 255, 0.55);
+    }
+
+    .intro-card span {
+      font-size: 12px;
+      line-height: 1.55;
+      display: block;
+    }
+
+    .intro-bottom {
+      background: linear-gradient(180deg, rgba(66, 204, 255, 0.9), rgba(0, 126, 208, 0.9));
+      color: #ffffff;
+      text-align: center;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.6;
+      text-shadow: var(--white-shadow);
+      box-shadow: 0 0 16px rgba(0, 191, 255, 0.45);
+    }
+
+    .harga-title {
+      background: linear-gradient(180deg, #42ccff 0%, #008edc 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-shadow: var(--white-shadow);
+      box-shadow: 0 0 14px rgba(0, 191, 255, 0.45);
+    }
+
+    .harga-card {
+      background: rgba(255,255,255,0.93);
+      border-left: 5px solid var(--sky-main);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #063f60;
+      line-height: 1.7;
+      box-shadow: 0 3px 10px rgba(0,145,210,0.18);
+      margin-bottom: 15px;
+    }
+
+    .harga-card h3 {
+      margin: 0 0 8px;
+      color: #0077c8;
+      font-size: 16px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 191, 255, 0.55);
+    }
+
+    .harga-card p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .copy-harga-btn {
+      width: 100%;
+      margin: 12px 0 4px;
+      border: none;
+      background: linear-gradient(180deg, #ffffff 0%, #bff2ff 100%);
+      color: #006cae;
+      padding: 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      transition: 0.25s;
+      border: 1px solid rgba(0, 170, 255, 0.75);
+      text-shadow: 0 0 7px rgba(85, 205, 255, 0.75);
+      box-shadow:
+        inset 0 -3px 0 rgba(0, 120, 190, 0.12),
+        0 0 12px rgba(0, 191, 255, 0.35);
+    }
+
+    .copy-harga-btn:hover {
+      background: linear-gradient(180deg, #e9fbff 0%, #78ddff 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(0, 191, 255, 0.75);
+    }
+
+    .open-betting-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      background: linear-gradient(180deg, #0fc4ff 0%, #007ed0 100%);
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      transition: 0.25s;
+      text-shadow: var(--white-shadow);
+      box-shadow:
+        inset 0 -3px 0 rgba(0, 70, 120, 0.25),
+        0 0 12px rgba(0, 191, 255, 0.35);
+    }
+
+    .open-betting-btn:hover {
+      background: linear-gradient(180deg, #7de5ff 0%, #0098e8 100%);
+      box-shadow: 0 0 15px rgba(0, 191, 255, 0.75);
+    }
+
+    .calculator-area {
+      display: none;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .betting-card {
+      width: 320px;
+      background: linear-gradient(180deg, #57c7ff 0%, #1ea7ff 55%, #008fe8 100%);
+      border: 2px solid #7fe0ff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow:
+        0 0 20px rgba(0, 170, 255, 0.55),
+        inset 0 0 12px rgba(255,255,255,0.12);
+    }
+
+    .betting-title {
+      text-align: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      text-shadow: var(--white-shadow);
+    }
+
+    .betting-info {
+      text-align: center;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      border-top: 1px dashed rgba(255,255,255,0.75);
+      padding-top: 10px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      text-shadow: var(--white-shadow);
+    }
+
+    .betting-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid #ffc400;
+      background: #eaf6ff;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #163a5a;
+      outline: none;
+      margin-bottom: 12px;
+      box-shadow:
+        inset 0 2px 5px rgba(0,0,0,0.12),
+        0 0 8px rgba(255, 196, 0, 0.45);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-btn {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-hitung {
+      background: linear-gradient(180deg, #ffe768 0%, #ffbf00 100%);
+      color: #10243a;
+      box-shadow:
+        inset 0 -4px 0 rgba(0,0,0,0.15),
+        0 0 10px rgba(255, 211, 0, 0.5);
+    }
+
+    .btn-reset {
+      background: linear-gradient(180deg, #e6b8ff 0%, #b66cff 100%);
+      color: #2f1f4f;
+      box-shadow:
+        inset 0 -4px 0 rgba(0,0,0,0.15),
+        0 0 10px rgba(195, 117, 255, 0.5);
+    }
+
+    .edit-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .edit-btn {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 5px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: bold;
+      color: #ffffff;
+      background: linear-gradient(180deg, #009dff, #006fbd);
+      text-shadow: var(--white-shadow);
+      box-shadow: 0 0 9px rgba(0, 191, 255, 0.45);
+    }
+
+    .edit-btn:hover,
+    .save-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .edit-panel {
+      display: none;
+      background: rgba(0, 155, 232, 0.10);
+      border: 1px dashed rgba(0, 145, 210, 0.5);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .edit-panel label {
+      display: block;
+      color: #0077c8;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .edit-panel input {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #7fe0ff;
+      margin-bottom: 8px;
+      text-align: center;
+      font-weight: bold;
+      color: #06496f;
+      outline: none;
+    }
+
+    .save-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(180deg, #42ccff, #008edc);
+      color: #ffffff;
+      text-shadow: var(--white-shadow);
+    }
+
+    .result-box {
+      width: 100%;
+      min-height: 42px;
+      border: 1px dashed rgba(255,255,255,0.6);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .result-box.bayar {
+      color: #e2fbff;
+      text-shadow: 0 0 7px #00e1ff, 0 0 12px rgba(0, 225, 255, 0.75);
+    }
+
+    .result-box.menang {
+      color: #fff26a;
+      text-shadow: 0 0 7px #fff000, 0 0 12px rgba(255, 240, 0, 0.75);
+    }
+
+    .note-box {
+      color: #ffffff;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 8px;
+      opacity: 1;
+      text-shadow: var(--white-shadow);
+    }
+
+    @media (max-width: 850px) {
+      body {
+        padding: 12px;
+      }
+
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-box {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .game-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-box {
+        min-height: 650px;
+      }
+
+      .intro-fill {
+        min-height: 430px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-hero h2 {
+        font-size: 22px;
+      }
+
+      .betting-card {
+        width: 100%;
+        max-width: 340px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .game-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="menu-box">
+    <div class="menu-title">
+      <span class="arrow"></span>
+      <span>Jenis Permainan:</span>
+    </div>
+
+    <div class="game-list">
+      <button class="game-btn" onclick="showGame('4D', this)">4D</button>
+      <button class="game-btn" onclick="showGame('3D', this)">3D</button>
+      <button class="game-btn" onclick="showGame('2D Full', this)">2D Full</button>
+      <button class="game-btn" onclick="showGame('2D Depan', this)">2D Depan</button>
+      <button class="game-btn" onclick="showGame('2D Tengah', this)">2D Tengah</button>
+      <button class="game-btn" onclick="showGame('Colok Bebas', this)">Colok Bebas</button>
+      <button class="game-btn" onclick="showGame('Macau Shio', this)">Macau Shio</button>
+      <button class="game-btn" onclick="showGame('Colok Bebas 2D', this)">Colok Bebas 2D</button>
+      <button class="game-btn" onclick="showGame('Colok Naga', this)">Colok Naga</button>
+      <button class="game-btn" onclick="showGame('Colok Jitu', this)">Colok Jitu</button>
+      <button class="game-btn" onclick="showGame('Tengah Tepi', this)">Tengah Tepi</button>
+      <button class="game-btn" onclick="showGame('Dasar Besar/Ganjil', this)">Dasar Besar/Ganjil</button>
+      <button class="game-btn" onclick="showGame('Dasar Kecil/Genap', this)">Dasar Kecil/Genap</button>
+      <button class="game-btn" onclick="showGame('50 - 50', this)">50 - 50</button>
+      <button class="game-btn" onclick="showGame('Shio', this)">Shio</button>
+      <button class="game-btn" onclick="showGame('Silang Homo', this)">Silang Homo</button>
+      <button class="game-btn" onclick="showGame('Kembang', this)">Kembang</button>
+      <button class="game-btn" onclick="showGame('Kombinasi', this)">Kombinasi</button>
+      <button class="game-btn" onclick="showGame('Angka Tarung', this)">Angka Tarung</button>
+    </div>
+  </div>
+
+  <div class="content-box" id="contentBox">
+    <video class="right-bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="https://v1.pinimg.com/videos/iht/720p/63/e3/6d/63e36da1aaf9dcef750cf5c1a066590e.mp4" type="video/mp4">
+    </video>
+
+    <div class="content-inner" id="contentInner"></div>
+  </div>
+
+</div>
+
+<script>
+  let currentGame = null;
+
+  const dataGame = {
+    "4D": {
+      title: "DISKON 4D",
+      diskon: 66.5,
+      kei: 0,
+      multiplier: 3000,
+      type: "hadiah_murni",
+      penjelasan: `Diskon 4D: 66.5%.
+Hadiah kemenangan: x3000.
+
+Contoh:
+Bet 1,000.
+Bayar = 1,000 - 66.5% = 335.
+Menang = 1,000 x 3000 = 3,000,000.`
+    },
+
+    "3D": {
+      title: "DISKON 3D",
+      diskon: 59,
+      kei: 0,
+      multiplier: 400,
+      type: "hadiah_murni",
+      penjelasan: `Diskon 3D: 59%.
+Hadiah kemenangan: x400.
+
+Contoh:
+Bet 1,000.
+Bayar = 1,000 - 59% = 410.
+Menang = 1,000 x 400 = 400,000.`
+    },
+
+    "2D Full": {
+      title: "2D FULL",
+      diskon: 2,
+      kei: 0,
+      multiplier: 70,
+      type: "hadiah_murni",
+      penjelasan: `2D Full.
+Bayar 98%.
+
+Contoh:
+Bet 100,000.
+Bayar = 98,000.
+Menang = 100,000 x 70 = 7,000,000.`
+    },
+
+    "2D Depan": {
+      title: "2D DEPAN",
+      diskon: 35,
+      kei: 0,
+      multiplier: 70,
+      type: "hadiah_murni",
+      penjelasan: `2D Depan.
+Bayar 65%.
+
+Contoh:
+Bet 100,000.
+Bayar = 65,000.
+Menang = 100,000 x 70 = 7,000,000.`
+    },
+
+    "2D Tengah": {
+      title: "2D TENGAH",
+      diskon: 35,
+      kei: 0,
+      multiplier: 70,
+      type: "hadiah_murni",
+      penjelasan: `2D Tengah.
+Bayar 65%.
+
+Contoh:
+Bet 100,000.
+Bayar = 65,000.
+Menang = 100,000 x 70 = 7,000,000.`
+    },
+
+    "Colok Bebas": {
+      title: "COLOK BEBAS",
+      diskon: 6,
+      kei: 0,
+      multiplier: 1.5,
+      type: "plus_modal",
+      penjelasan: `COLOK BEBAS.
+Diskon 6%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 6% = 9,400.
+Menang = 10,000 x 1.5 + 9,400 = 24,400.`
+    },
+
+    "Macau Shio": {
+      title: "MACAU SHIO",
+      diskon: 2,
+      kei: 0,
+      multiplier: 90,
+      type: "plus_modal",
+      penjelasan: `MACAU SHIO.
+Diskon 2%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 2% = 9,800.
+Menang = 10,000 x 90 + 9,800 = 909,800.`
+    },
+
+    "Colok Bebas 2D": {
+      title: "COLOK BEBAS 2D / COLOK MACAU",
+      diskon: 10,
+      kei: 0,
+      multiplier: 7,
+      type: "plus_modal",
+      penjelasan: `COLOK BEBAS 2D / COLOK MACAU.
+Diskon 10%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 10% = 9,000.
+Menang = 10,000 x 7 + 9,000 = 79,000.`
+    },
+
+    "Colok Naga": {
+      title: "COLOK NAGA",
+      diskon: 10,
+      kei: 0,
+      multiplier: 23,
+      type: "plus_modal",
+      penjelasan: `COLOK NAGA.
+Diskon 10%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 10% = 9,000.
+Menang = 10,000 x 23 + 9,000 = 239,000.`
+    },
+
+    "Colok Jitu": {
+      title: "COLOK JITU",
+      diskon: 6,
+      kei: 0,
+      multiplier: 8,
+      type: "plus_modal",
+      penjelasan: `COLOK JITU.
+Diskon 6%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 6% = 9,400.
+Menang = 10,000 x 8 + 9,400 = 89,400.`
+    },
+
+    "Tengah Tepi": {
+      title: "TENGAH TEPI",
+      diskon: 2,
+      kei: 3,
+      multiplier: 1,
+      type: "kei_plus_modal",
+      penjelasan: `TENGAH TEPI.
+Diskon 2% dan Kei 3%.
+
+Contoh:
+Bet 10,000.
+Setelah diskon = 9,800.
+Bayar = 9,800 + 3% = 10,094.
+Menang = 10,000 x 1 + 10,094 = 20,094.`
+    },
+
+    "Dasar Besar/Ganjil": {
+      title: "DASAR BESAR / GANJIL",
+      diskon: 2,
+      kei: 25,
+      multiplier: 1,
+      type: "dasar_besar",
+      penjelasan: `DASAR BESAR / GANJIL.
+Diskon 2% dan Kei 25%.
+
+Contoh:
+Bet 10,000.
+Setelah diskon = 9,800.
+Bayar = 9,800 + 25% = 12,250.
+Menang = 10,000 + 12,250 = 22,250.`
+    },
+
+    "Dasar Kecil/Genap": {
+      title: "DASAR KECIL / GENAP",
+      diskon: 2,
+      kei: 10,
+      multiplier: 1,
+      type: "dasar_kecil",
+      penjelasan: `DASAR KECIL / GENAP.
+Diskon 2% dan Kei 10%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 2% = 9,800.
+Menang = 10,000 + 10% + 9,800 = 20,800.`
+    },
+
+    "50 - 50": {
+      title: "50 - 50",
+      diskon: 2,
+      kei: 3,
+      multiplier: 1,
+      type: "kei_plus_modal",
+      penjelasan: `50 - 50.
+Diskon 2% dan Kei 3%.
+
+Contoh:
+Bet 10,000.
+Setelah diskon = 9,800.
+Bayar = 9,800 + 3% = 10,094.
+Menang = 10,000 x 1 + 10,094 = 20,094.`
+    },
+
+    "Shio": {
+      title: "SHIO",
+      diskon: 5,
+      kei: 0,
+      multiplier: 9.5,
+      type: "plus_modal",
+      penjelasan: `SHIO.
+Diskon 5%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 5% = 9,500.
+Menang = 10,000 x 9.5 + 9,500 = 104,500.`
+    },
+
+    "Silang Homo": {
+      title: "SILANG HOMO",
+      diskon: 2,
+      kei: 3,
+      multiplier: 1,
+      type: "kei_plus_modal",
+      penjelasan: `SILANG HOMO.
+Diskon 2% dan Kei 3%.
+
+Contoh:
+Bet 10,000.
+Setelah diskon = 9,800.
+Bayar = 9,800 + 3% = 10,094.
+Menang = 10,000 x 1 + 10,094 = 20,094.`
+    },
+
+    "Kembang": {
+      title: "KEMBANG",
+      diskon: 2,
+      kei: 3,
+      multiplier: 1,
+      type: "kei_plus_modal",
+      penjelasan: `KEMBANG.
+Rumus dibuat seperti kategori Silang Homo / 50-50 / Tengah Tepi.
+
+Contoh:
+Bet 10,000.
+Setelah diskon = 9,800.
+Bayar = 9,800 + 3% = 10,094.
+Menang = 10,000 x 1 + 10,094 = 20,094.`
+    },
+
+    "Kombinasi": {
+      title: "KOMBINASI",
+      diskon: 8,
+      kei: 0,
+      multiplier: 2.6,
+      type: "plus_modal",
+      penjelasan: `KOMBINASI.
+Diskon 8%.
+
+Contoh:
+Bet 10,000.
+Bayar = 10,000 - 8% = 9,200.
+Menang = 10,000 x 2.6 + 9,200 = 35,200.`
+    },
+
+    "Angka Tarung": {
+      title: "ANGKA TARUNG",
+      diskon: 66.5,
+      kei: 0,
+      multiplier: 3000,
+      type: "hadiah_murni",
+      penjelasan: `ANGKA TARUNG.
+Bettingannya sama seperti 4D, 3D, dan 2D.
+
+Jika player isi kepala 5 dan 2, lalu isi ekor angka 1, 2, 3, maka hasil generator 2D:
+51, 52, 53, 21, 22, 23.
+
+Jika player isi kop 7, maka hasil 3D:
+751, 752, 753, 721, 722, 723.
+
+Kombinasi berasal dari kop, kepala, dan ekor.`
+    }
+  };
+
+  function formatRibuan(angka) {
+    angka = Math.round(Number(angka) || 0);
+    return angka.toLocaleString('id-ID');
+  }
+
+  function cleanNumber(value) {
+    return parseFloat(String(value).replace(/\./g, '').replace(/,/g, '')) || 0;
+  }
+
+  function getDiskonText(game) {
+    if (game.kei > 0) {
+      return `Diskon : ${game.diskon}% | Kei : ${game.kei}% | Hadiah : x${game.multiplier} + modal`;
+    }
+
+    if (game.type === "hadiah_murni") {
+      return `Diskon : ${game.diskon}% | Hadiah : x${game.multiplier}`;
+    }
+
+    return `Diskon : ${game.diskon}% | Hadiah : x${game.multiplier} + modal`;
+  }
+
+  function showGame(gameName, button) {
+    currentGame = dataGame[gameName];
+
+    document.querySelectorAll('.game-btn').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+
+    if (button) {
+      button.classList.add('active');
+    }
+
+    const contentInner = document.getElementById('contentInner');
+
+    contentInner.innerHTML = `
+      <div class="harga-title" id="areaHargaPasang">HARGA PASANG</div>
+
+      <div class="harga-card">
+        <h3 id="judulHarga">${currentGame.title}</h3>
+        <p id="teksHarga">${currentGame.penjelasan}</p>
+
+        <button class="copy-harga-btn" id="copyHargaBtn" onclick="copyHargaPasang()">
+          COPY HARGA PASANG
+        </button>
+
+        <div class="edit-row">
+          <button class="edit-btn" onclick="bukaEditAtas('panelHadiahAtas')">UBAH HADIAH</button>
+          <button class="edit-btn" onclick="bukaEditAtas('panelHargaAtas')">UBAH HARGA PASANG</button>
+        </div>
+
+        <div class="edit-panel" id="panelHadiahAtas">
+          <label>Hadiah / Perkalian</label>
+          <input type="number" id="inputHadiahAtas" value="${currentGame.multiplier}" step="0.1">
+          <button class="save-btn" onclick="simpanHadiahAtas()">SIMPAN HADIAH</button>
+        </div>
+
+        <div class="edit-panel" id="panelHargaAtas">
+          <label>Diskon (%)</label>
+          <input type="number" id="inputDiskonAtas" value="${currentGame.diskon}" step="0.1">
+
+          <label>Kei (%)</label>
+          <input type="number" id="inputKeiAtas" value="${currentGame.kei || 0}" step="0.1">
+
+          <button class="save-btn" onclick="simpanHargaPasangAtas()">SIMPAN HARGA PASANG</button>
+        </div>
+
+        <button class="open-betting-btn" onclick="toggleCalculator()">
+          PENGISIAN BETTINGAN
+        </button>
+      </div>
+
+      <div class="calculator-area" id="calculatorArea">
+        <div class="betting-card">
+          <div class="betting-title">${currentGame.title}</div>
+
+          <div class="betting-info" id="infoBetting">
+            ${getDiskonText(currentGame)}
+          </div>
+
+          <input
+            type="text"
+            id="nominalBet"
+            class="betting-input"
+            value="1.000"
+            placeholder="Nominal"
+            oninput="formatInputNominal(this)"
+          >
+
+          <div class="btn-row">
+            <button class="calc-btn btn-hitung" onclick="hitungBet()">HITUNG</button>
+            <button class="calc-btn btn-reset" onclick="resetBet()">RESET</button>
+          </div>
+
+          <div class="edit-row">
+            <button class="edit-btn" onclick="arahKeEditAtas('panelHadiahAtas')">UBAH HADIAH</button>
+            <button class="edit-btn" onclick="arahKeEditAtas('panelHargaAtas')">UBAH HARGA PASANG</button>
+          </div>
+
+          <div class="result-box bayar" id="hasilBayar">BAYAR : 0</div>
+          <div class="result-box menang" id="hasilMenang">MENANG : 0</div>
+
+          <div class="note-box">
+            Masukkan nominal bettingan, lalu tekan HITUNG.
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('contentBox').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  function copyHargaPasang() {
+    const judulHarga = document.getElementById('judulHarga');
+    const teksHarga = document.getElementById('teksHarga');
+    const copyBtn = document.getElementById('copyHargaBtn');
+
+    if (!judulHarga || !teksHarga) return;
+
+    const teksCopy = `${judulHarga.innerText.trim()}\n\n${teksHarga.innerText.trim()}`;
+
+    function berhasilCopy() {
+      if (!copyBtn) return;
+      const teksAwal = copyBtn.innerHTML;
+      copyBtn.innerHTML = 'HARGA PASANG BERHASIL DI COPY';
+
+      setTimeout(function() {
+        copyBtn.innerHTML = teksAwal;
+      }, 1500);
+    }
+
+    function gagalCopy() {
+      if (!copyBtn) return;
+      const teksAwal = copyBtn.innerHTML;
+      copyBtn.innerHTML = 'GAGAL COPY, COBA LAGI';
+
+      setTimeout(function() {
+        copyBtn.innerHTML = teksAwal;
+      }, 1500);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teksCopy)
+        .then(berhasilCopy)
+        .catch(function() {
+          fallbackCopyHarga(teksCopy, berhasilCopy, gagalCopy);
+        });
+    } else {
+      fallbackCopyHarga(teksCopy, berhasilCopy, gagalCopy);
+    }
+  }
+
+  function fallbackCopyHarga(teksCopy, berhasilCopy, gagalCopy) {
+    const textarea = document.createElement('textarea');
+    textarea.value = teksCopy;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.style.top = '-9999px';
+
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    try {
+      const sukses = document.execCommand('copy');
+
+      if (sukses) {
+        berhasilCopy();
+      } else {
+        gagalCopy();
+      }
+    } catch (error) {
+      gagalCopy();
+    }
+
+    document.body.removeChild(textarea);
+  }
+
+  function toggleCalculator() {
+    const area = document.getElementById('calculatorArea');
+
+    if (!area) return;
+
+    if (area.style.display === 'flex') {
+      area.style.display = 'none';
+    } else {
+      area.style.display = 'flex';
+      hitungBet();
+
+      setTimeout(function() {
+        area.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }, 150);
+    }
+  }
+
+  function arahKeEditAtas(panelId) {
+    const areaHarga = document.getElementById('areaHargaPasang');
+
+    if (areaHarga) {
+      areaHarga.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    setTimeout(function() {
+      bukaEditAtas(panelId);
+    }, 400);
+  }
+
+  function bukaEditAtas(panelId) {
+    document.querySelectorAll('.edit-panel').forEach(function(panel) {
+      panel.style.display = 'none';
+    });
+
+    const panel = document.getElementById(panelId);
+
+    if (panel) {
+      panel.style.display = 'block';
+    }
+  }
+
+  function simpanHadiahAtas() {
+    if (!currentGame) return;
+
+    const inputHadiah = document.getElementById('inputHadiahAtas');
+    const hadiahBaru = parseFloat(inputHadiah.value) || 0;
+
+    currentGame.multiplier = hadiahBaru;
+
+    updateTampilanAtas();
+    updateTampilanKalkulator();
+    hitungBet();
+  }
+
+  function simpanHargaPasangAtas() {
+    if (!currentGame) return;
+
+    const diskonBaru = parseFloat(document.getElementById('inputDiskonAtas').value) || 0;
+    const keiBaru = parseFloat(document.getElementById('inputKeiAtas').value) || 0;
+
+    currentGame.diskon = diskonBaru;
+    currentGame.kei = keiBaru;
+
+    updateTampilanAtas();
+    updateTampilanKalkulator();
+    hitungBet();
+  }
+
+  function updateTampilanKalkulator() {
+    const infoBetting = document.getElementById('infoBetting');
+
+    if (infoBetting && currentGame) {
+      infoBetting.innerHTML = getDiskonText(currentGame);
+    }
+  }
+
+  function updateTampilanAtas() {
+    const teksHarga = document.getElementById('teksHarga');
+
+    if (!teksHarga || !currentGame) return;
+
+    teksHarga.innerHTML = `
+${currentGame.title}
+
+Diskon sekarang: ${currentGame.diskon}%.
+Kei sekarang: ${currentGame.kei || 0}%.
+Hadiah sekarang: x${currentGame.multiplier}.
+
+Silakan gunakan tombol Pengisian Bettingan untuk menghitung nominal bayar dan menang sesuai harga pasang terbaru.
+    `;
+  }
+
+  function formatInputNominal(input) {
+    let value = input.value.replace(/\D/g, '');
+
+    if (value === '') {
+      input.value = '';
+      return;
+    }
+
+    input.value = parseInt(value, 10).toLocaleString('id-ID');
+  }
+
+  function hitungBet() {
+    if (!currentGame) return;
+
+    const nominalInput = document.getElementById('nominalBet');
+    const hasilBayar = document.getElementById('hasilBayar');
+    const hasilMenang = document.getElementById('hasilMenang');
+
+    if (!nominalInput || !hasilBayar || !hasilMenang) return;
+
+    const nominal = cleanNumber(nominalInput.value);
+
+    let bayar = 0;
+    let menang = 0;
+
+    if (currentGame.type === "hadiah_murni") {
+      bayar = nominal - (nominal * currentGame.diskon / 100);
+      menang = nominal * currentGame.multiplier;
+    }
+
+    if (currentGame.type === "plus_modal") {
+      bayar = nominal - (nominal * currentGame.diskon / 100);
+      menang = (nominal * currentGame.multiplier) + bayar;
+    }
+
+    if (currentGame.type === "kei_plus_modal") {
+      const setelahDiskon = nominal - (nominal * currentGame.diskon / 100);
+      bayar = setelahDiskon + (setelahDiskon * currentGame.kei / 100);
+      menang = (nominal * currentGame.multiplier) + bayar;
+    }
+
+    if (currentGame.type === "dasar_besar") {
+      const setelahDiskon = nominal - (nominal * currentGame.diskon / 100);
+      bayar = setelahDiskon + (setelahDiskon * currentGame.kei / 100);
+      menang = nominal + bayar;
+    }
+
+    if (currentGame.type === "dasar_kecil") {
+      bayar = nominal - (nominal * currentGame.diskon / 100);
+      menang = nominal + (nominal * currentGame.kei / 100) + bayar;
+    }
+
+    hasilBayar.innerHTML = 'BAYAR : ' + formatRibuan(bayar);
+    hasilMenang.innerHTML = 'MENANG : ' + formatRibuan(menang);
+  }
+
+  function resetBet() {
+    const nominalBet = document.getElementById('nominalBet');
+    const hasilBayar = document.getElementById('hasilBayar');
+    const hasilMenang = document.getElementById('hasilMenang');
+
+    if (nominalBet) nominalBet.value = '';
+    if (hasilBayar) hasilBayar.innerHTML = 'BAYAR : 0';
+    if (hasilMenang) hasilMenang.innerHTML = 'MENANG : 0';
+  }
+</script>
+
+</body>
+</html>
